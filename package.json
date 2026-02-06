@@ -1,0 +1,33 @@
+{
+  "name": "going-viteless",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "dev": "node --import tsx --test --watch",
+    "test": "node --import tsx --test",
+    "coverage": "node --import tsx --test --experimental-test-coverage",
+    "build": "rm -rf ./dist && tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run test && npm run build",
+    "count-all-deps": "npm ls --depth Infinity --parseable | wc -l"
+  },
+  "keywords": [],
+  "author": "Roman Volovoy",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^25.2.1",
+    "tsx": "^4.21.0"
+  }
+}
